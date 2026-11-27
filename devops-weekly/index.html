@@ -1,0 +1,34 @@
+---
+layout: default
+title: Latest
+---
+{%- assign digests = site.digests | reverse -%}
+{%- assign latest = digests | first -%}
+<div class="home">
+  <p class="dw-intro">{{ site.description }}</p>
+
+  {%- if latest -%}
+  <h2 class="post-list-heading">Latest issue</h2>
+  <article class="dw-latest">
+    <h3><a class="post-link" href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h3>
+    <span class="post-meta">{{ latest.date | date: "%-d %B %Y" }}</span>
+    {{ latest.excerpt }}
+    <p><a href="{{ latest.url | relative_url }}">Read the full issue &rarr;</a></p>
+  </article>
+
+  <h2 class="post-list-heading">Previous issues</h2>
+  <ul class="post-list">
+    {%- for d in digests offset: 1 limit: 10 -%}
+    <li>
+      <span class="post-meta">{{ d.date | date: "%-d %b %Y" }}</span>
+      <h3><a class="post-link" href="{{ d.url | relative_url }}">{{ d.title | escape }}</a></h3>
+    </li>
+    {%- else -%}
+    <li>No earlier issues yet.</li>
+    {%- endfor -%}
+  </ul>
+  <p><a href="{{ '/archive/' | relative_url }}">Full archive</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+  {%- else -%}
+  <p>No issues published yet.</p>
+  {%- endif -%}
+</div>

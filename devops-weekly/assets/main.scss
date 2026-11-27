@@ -1,0 +1,17 @@
+---
+---
+@import "minima";
+
+.wrapper { max-width: 860px; }
+.dw-intro { color: $grey-color; font-size: 1.05rem; }
+.dw-latest {
+  border-left: 4px solid $brand-color;
+  padding: 0.25rem 0 0.25rem 1rem;
+  margin-bottom: 2rem;
+}
+.post-content h2 {
+  border-bottom: 1px solid $grey-color-light;
+  padding-bottom: 0.25rem;
+  margin-top: 2rem;
+}
+.post-content blockquote { font-size: 0.95rem; font-style: normal; }
